@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VSCode에 bkit을 설치하고 GitHub에 커밋/푸시하는 단계별 가이드">
+  <title>bkit + GitHub 시작 가이드</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>bkit + GitHub 시작 가이드</h1>
+    <p>VSCode 설치부터 GitHub 커밋/푸시까지, 처음이어도 따라할 수 있어요.</p>
+  </header>
+
+  <nav>
+    <a href="#step1">Step 1: VSCode</a>
+    <a href="#step2">Step 2: bkit</a>
+    <a href="#step3">Step 3: GitHub 연동</a>
+    <a href="#step4">Step 4: 커밋/푸시</a>
+  </nav>
+
+  <main>
+
+    <!-- Step 1: VSCode 설치 -->
+    <section id="step1">
+      <div class="step-header">
+        <span class="step-number">1</span>
+        <h2>VSCode 설치</h2>
+      </div>
+      <p>Claude Code를 실행할 편집기를 설치합니다. 무료이며 Windows/Mac/Linux 모두 지원합니다.</p>
+
+      <ol class="guide-list">
+        <li><a href="https://code.visualstudio.com" target="_blank" rel="noopener">code.visualstudio.com</a> 에 접속합니다.</li>
+        <li><strong>Download for Windows</strong> 버튼을 클릭합니다.</li>
+        <li>다운로드된 설치 파일을 실행합니다.</li>
+        <li>설치 옵션은 모두 기본값으로 진행합니다.</li>
+        <li>설치 완료 후 VSCode를 실행합니다.</li>
+      </ol>
+
+      <div class="screenshot-placeholder">
+        <img src="images/step1-vscode.png" alt="VSCode 실행 화면" onerror="this.style.display='none'">
+      </div>
+    </section>
+
+    <!-- Step 2: bkit 설치 -->
+    <section id="step2">
+      <div class="step-header">
+        <span class="step-number">2</span>
+        <h2>bkit 설치 및 설정</h2>
+      </div>
+      <p>Claude Code CLI와 bkit 플러그인을 설치합니다. VSCode 터미널(Ctrl + `)을 열고 아래 명령어를 순서대로 실행하세요.</p>
+
+      <h3>2-1. Node.js 설치 확인</h3>
+      <p>먼저 Node.js가 설치되어 있는지 확인합니다. (<a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>에서 LTS 버전 설치)</p>
+
+      <div class="code-block">
+        <div class="code-label">터미널</div>
+        <pre><code>node --version</code></pre>
+        <button class="copy-btn" aria-label="복사">복사</button>
+      </div>
+
+      <h3>2-2. Claude Code 설치</h3>
+      <div class="code-block">
+        <div class="code-label">터미널</div>
+        <pre><code>npm install -g @anthropic/claude-code</code></pre>
+        <button class="copy-btn" aria-label="복사">복사</button>
+      </div>
+
+      <h3>2-3. Claude Code 실행</h3>
+      <p>작업할 폴더로 이동한 후 Claude Code를 실행합니다.</p>
+      <div class="code-block">
+        <div class="code-label">터미널</div>
+        <pre><code>claude</code></pre>
+        <button class="copy-btn" aria-label="복사">복사</button>
+      </div>
+
+      <h3>2-4. bkit 플러그인 설치</h3>
+      <p>Claude Code 대화창에서 아래 명령어를 입력합니다.</p>
+      <div class="code-block">
+        <div class="code-label">Claude Code 대화창</div>
+        <pre><code>/install-plugin bkit</code></pre>
+        <button class="copy-btn" aria-label="복사">복사</button>
+      </div>
+
+      <div class="screenshot-placeholder">
+        <img src="images/step2-bkit.png" alt="bkit 설치 완료 화면" onerror="this.style.display='none'">
+      </div>
+    </section>
+
+    <!-- Step 3: GitHub 연동 -->
+    <section id="step3">
+      <div class="step-header">
+        <span class="step-number">3</span>
+        <h2>GitHub 연동</h2>
+      </div>
+      <p>Git과 GitHub CLI를 설정해 Claude Code가 GitHub에 직접 푸시할 수 있게 합니다.</p>
+
+      <h3>3-1. GitHub CLI 설치</h3>
+      <p>Windows PowerShell에서 실행합니다.</p>
+      <div class="code-block">
+        <div class="code-label">PowerShell</div>
+        <pre><code>winget install --id GitHub.cli --accept-source-agreements --accept-package-agreements</code></pre>
+        <button class="copy-btn" aria-label="복사">복사</button>
+      </div>
+
+      <h3>3-2. Git 사용자 설정</h3>
+      <p>GitHub 계정 정보를 입력합니다. (따옴표 안에 본인 정보 입력)</p>
+      <div class="code-block">
+        <div class="code-label">터미널</div>
+        <pre><code>git config --global user.name "깃허브닉네임"
+git config --global user.email "이메일@gmail.com"</code></pre>
+        <button class="copy-btn" aria-label="복사">복사</button>
+      </div>
+
+      <h3>3-3. GitHub 로그인</h3>
+      <p><strong>새 터미널</strong>을 열고 아래 명령어를 실행합니다. 브라우저가 열리면 GitHub 계정으로 로그인합니다.</p>
+      <div class="code-block">
+        <div class="code-label">터미널 (새 창)</div>
+        <pre><code>gh auth login</code></pre>
+        <button class="copy-btn" aria-label="복사">복사</button>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 선택 방법:</strong>
+        <ol>
+          <li>GitHub.com 선택</li>
+          <li>HTTPS 선택</li>
+          <li>Yes (Git 인증)</li>
+          <li>Login with a web browser 선택</li>
+        </ol>
+      </div>
+
+      <h3>3-4. 로그인 확인</h3>
+      <div class="code-block">
+        <div class="code-label">터미널</div>
+        <pre><code>gh auth status</code></pre>
+        <button class="copy-btn" aria-label="복사">복사</button>
+      </div>
+
+      <div class="screenshot-placeholder">
+        <img src="images/step3-github.png" alt="gh auth status 결과 화면" onerror="this.style.display='none'">
+      </div>
+    </section>
+
+    <!-- Step 4: 커밋/푸시 -->
+    <section id="step4">
+      <div class="step-header">
+        <span class="step-number">4</span>
+        <h2>커밋 / 푸시</h2>
+      </div>
+      <p>이제 Claude Code에게 커밋/푸시를 맡길 수 있습니다. 직접 명령어로도 가능합니다.</p>
+
+      <h3>방법 A: Claude Code에게 요청 (추천)</h3>
+      <p>Claude Code 대화창에서 자연어로 요청합니다.</p>
+      <div class="code-block">
+        <div class="code-label">Claude Code 대화창</div>
+        <pre><code>변경사항 커밋하고 GitHub에 푸시해줘</code></pre>
+        <button class="copy-btn" aria-label="복사">복사</button>
+      </div>
+
+      <h3>방법 B: /commit 스킬 사용</h3>
+      <div class="code-block">
+        <div class="code-label">Claude Code 대화창</div>
+        <pre><code>/commit</code></pre>
+        <button class="copy-btn" aria-label="복사">복사</button>
+      </div>
+
+      <h3>방법 C: 터미널에서 직접 실행</h3>
+      <div class="code-block">
+        <div class="code-label">터미널</div>
+        <pre><code># 저장소가 없다면 먼저 생성
+git init
+gh repo create 저장소이름 --public
+
+# 커밋 & 푸시
+git add .
+git commit -m "첫 번째 커밋"
+git push -u origin main</code></pre>
+        <button class="copy-btn" aria-label="복사">복사</button>
+      </div>
+
+      <div class="screenshot-placeholder">
+        <img src="images/step4-commit.png" alt="GitHub 커밋/푸시 완료 화면" onerror="this.style.display='none'">
+      </div>
+
+      <div class="tip-box success">
+        <strong>🎉 완료!</strong> 이제 Claude Code로 GitHub 커밋/푸시를 자유롭게 사용할 수 있습니다.
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>bkit 공식 사이트: <a href="https://bkit.dev" target="_blank" rel="noopener">bkit.dev</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

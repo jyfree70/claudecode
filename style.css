@@ -1,0 +1,291 @@
+/* Design Ref: §6 — Color palette and layout */
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #333333;
+  background: #f6f8fa;
+}
+
+/* Layout */
+header, nav, main, footer {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+header {
+  padding-top: 48px;
+  padding-bottom: 24px;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0366d6;
+  margin-bottom: 8px;
+}
+
+header p {
+  font-size: 1.05rem;
+  color: #586069;
+}
+
+/* Navigation */
+nav {
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  border-bottom: 1px solid #e1e4e8;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #0366d6;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  transition: background 0.15s;
+}
+
+nav a:hover {
+  background: #f1f8ff;
+}
+
+/* Main Sections */
+main {
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+section {
+  background: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+/* Step Header */
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #0366d6;
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.step-header h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #24292e;
+}
+
+section p {
+  color: #586069;
+  margin-bottom: 20px;
+}
+
+section h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #24292e;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+section h3:first-of-type {
+  margin-top: 16px;
+}
+
+/* Guide List */
+.guide-list {
+  padding-left: 24px;
+  color: #586069;
+  margin-bottom: 20px;
+}
+
+.guide-list li {
+  margin-bottom: 6px;
+}
+
+.guide-list a {
+  color: #0366d6;
+  text-decoration: none;
+}
+
+.guide-list a:hover {
+  text-decoration: underline;
+}
+
+/* Code Block */
+.code-block {
+  position: relative;
+  background: #1e1e1e;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.code-label {
+  background: #2d2d2d;
+  color: #888;
+  font-size: 0.75rem;
+  padding: 6px 16px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  border-bottom: 1px solid #333;
+}
+
+.code-block pre {
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.code-block code {
+  color: #d4d4d4;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 0.9rem;
+  white-space: pre;
+}
+
+/* Copy Button */
+.copy-btn {
+  position: absolute;
+  top: 36px;
+  right: 10px;
+  background: #28a745;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.copy-btn:hover {
+  background: #22863a;
+}
+
+.copy-btn.copied {
+  background: #586069;
+}
+
+/* Screenshot */
+.screenshot-placeholder {
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.screenshot-placeholder img {
+  max-width: 100%;
+  border-radius: 6px;
+  border: 1px solid #e1e4e8;
+  display: block;
+}
+
+/* Tip Box */
+.tip-box {
+  background: #f1f8ff;
+  border: 1px solid #c8e1ff;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  color: #24292e;
+  font-size: 0.95rem;
+}
+
+.tip-box ol {
+  padding-left: 20px;
+  margin-top: 8px;
+  color: #586069;
+}
+
+.tip-box ol li {
+  margin-bottom: 4px;
+}
+
+.tip-box.success {
+  background: #f0fff4;
+  border-color: #a8d5b5;
+}
+
+/* Links */
+a {
+  color: #0366d6;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+footer {
+  padding-top: 24px;
+  padding-bottom: 48px;
+  text-align: center;
+  color: #586069;
+  font-size: 0.9rem;
+  border-top: 1px solid #e1e4e8;
+}
+
+/* Responsive — Mobile */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  nav {
+    gap: 4px;
+  }
+
+  nav a {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+  }
+
+  section {
+    padding: 20px 16px;
+  }
+
+  .step-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .copy-btn {
+    top: 34px;
+    right: 6px;
+    font-size: 0.75rem;
+    padding: 3px 8px;
+  }
+}

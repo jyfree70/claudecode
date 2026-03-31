@@ -1,9 +1,25 @@
 {
   "version": "3.0",
-  "lastUpdated": "2026-03-31T02:04:10.287Z",
-  "activeFeatures": [],
-  "primaryFeature": null,
-  "features": {},
+  "lastUpdated": "2026-03-31T05:40:18.645Z",
+  "activeFeatures": [
+    "클로드코드"
+  ],
+  "primaryFeature": "클로드코드",
+  "features": {
+    "클로드코드": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-03-31T05:40:18.624Z",
+        "lastUpdated": "2026-03-31T05:40:18.624Z"
+      },
+      "lastFile": "d:\\클로드코드\\script.js"
+    }
+  },
   "pipeline": {
     "currentPhase": 1,
     "level": "Dynamic",
@@ -12,9 +28,16 @@
   "session": {
     "startedAt": "2026-03-31T02:04:09.719Z",
     "onboardingCompleted": false,
-    "lastActivity": "2026-03-31T02:04:10.287Z"
+    "lastActivity": "2026-03-31T05:40:18.645Z"
   },
-  "history": [],
+  "history": [
+    {
+      "timestamp": "2026-03-31T05:40:18.645Z",
+      "feature": "클로드코드",
+      "phase": "do",
+      "action": "updated"
+    }
+  ],
   "stateMachine": {
     "defaultWorkflow": "default",
     "activeWorkflows": {},
