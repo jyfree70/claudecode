@@ -1,0 +1,26 @@
+팝업스튜디오의 bkit 검색해서 적용해줘 : 스킬(매뉴얼)
+
+bkit 사용 명령어
+
+-- 시장분석
+/pdca pm
+
+-- 계획단계
+/pdca plan
+/pdca plan-plus
+
+-- 명세서 작성 단계
+/pdca design
+
+-- 실행단계
+/pdca do
+
+-- 만들어진 소스와 명세서 간 일치율 확인
+/pdca analyze
+
+-- 평가 미달 시 재수행
+/pdca iterate
+
+
+-- 각 단계별 수행 리포트
+/pdca report
